@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Choose an ordered list $P=(P_1,\\ldots,P_{15})$ of two-qubit Pauli words $A\\otimes B$ with $A,B\\in\\{I,X,Y,Z\\}$ and $A\\otimes B\\ne I_4$.",
+      "id": "ordered-pauli-words",
+      "lean_fragment": "abbrev TwoQubitCriticalValues.PauliWord :=\n  {p : Fin 2 → TwoQubitCriticalValues.Pauli // p ≠ (fun _ => TwoQubitCriticalValues.Pauli.I)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With one independent angle per rotation, define\n$$\nF_P(\\theta)=\\prod_{j=1}^{15}\\left(\\cos(\\theta_j/2) I_4-i\\sin(\\theta_j/2)P_j\\right)\\in SU(4),\n$$\nwhere the factors are multiplied from left to right in increasing order of $j$.",
+      "id": "independent-ordered-rotations",
+      "lean_fragment": "noncomputable def TwoQubitCriticalValues.rotation (p : TwoQubitCriticalValues.PauliWord)\n    (angle : ℝ) : TwoQubitCriticalValues.Mat :=\n  Real.cos (angle / 2) • (1 : TwoQubitCriticalValues.Mat) -\n    Real.sin (angle / 2) • (Complex.I • TwoQubitCriticalValues.wordMatrix p)\n\nnoncomputable def TwoQubitCriticalValues.circuit (P : Fin 15 → TwoQubitCriticalValues.PauliWord)\n    (angles : TwoQubitCriticalValues.Param) : TwoQubitCriticalValues.Mat :=\n  (List.ofFn (fun j : Fin 15 => TwoQubitCriticalValues.rotation (P j) (angles j))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_P=\\{\\theta:\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)<15\\}$.",
+      "id": "critical-set",
+      "lean_fragment": "Module.finrank ℝ\n    (LinearMap.range ((fderiv ℝ (TwoQubitCriticalValues.circuit P) angles).toLinearMap))\n\ndef TwoQubitCriticalValues.critical (P : Fin 15 → TwoQubitCriticalValues.PauliWord) :\n    Set TwoQubitCriticalValues.Param :=\n  {angles | TwoQubitCriticalValues.derivativeRank P angles < 15}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each angle is taken modulo $4\\pi$, which makes the half-angle matrix formula periodic in each input. Almost everywhere refers to Haar measure on the torus. The Lean target uses the lift to $\\mathbb R^{15}$ with Lebesgue measure. The lift preserves derivative ranks and the image of the critical set.",
+      "id": "periodic-angle-lift",
+      "lean_fragment": "abbrev TwoQubitCriticalValues.Param := Fin 15 → ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such list $P$, if $\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)=15$ for almost every $\\theta$",
+      "id": "almost-everywhere-full-rank",
+      "lean_fragment": "∀ P : Fin 15 → TwoQubitCriticalValues.PauliWord,\n    (∀ᵐ angles ∂(volume : Measure TwoQubitCriticalValues.Param),\n      TwoQubitCriticalValues.derivativeRank P angles = 15) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must the critical values satisfy $\\dim_{\\mathrm H} F_P(C_P)\\le13$?",
+      "id": "critical-value-dimension",
+      "lean_fragment": "dimH (TwoQubitCriticalValues.circuit P '' TwoQubitCriticalValues.critical P) ≤ (13 : ℝ≥0∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hausdorff dimension is measured in the Frobenius metric on complex matrices.",
+      "id": "frobenius-metric",
+      "lean_fragment": "open scoped BigOperators Matrix.Norms.Frobenius ENNReal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf10eba05f70b76efdb9e21c78533e56e4be7a18",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the fifteen-rotation two-qubit Pauli product case of Conjecture 3, with a real lift of the angle torus and Hausdorff dimension in the Frobenius metric.",
+      "credit": "David Wierichs, Korbinian Kottmann, and Nathan Killoran posed Conjecture 3 in arXiv:2511.16736v1. The fixed TrureTuring declaration gives the Lean refutation of this two-qubit case.",
+      "motivation": "The authors sought to turn almost-everywhere full Jacobian rank into surjectivity using a codimension-two bound on the critical values of a parametrized quantum circuit.",
+      "statement": "Choose an ordered list $P=(P_1,\\ldots,P_{15})$ of two-qubit Pauli words $A\\otimes B$ with $A,B\\in\\{I,X,Y,Z\\}$ and $A\\otimes B\\ne I_4$. With one independent angle per rotation, define\n$$\nF_P(\\theta)=\\prod_{j=1}^{15}\\left(\\cos(\\theta_j/2) I_4-i\\sin(\\theta_j/2)P_j\\right)\\in SU(4),\n$$\nwhere the factors are multiplied from left to right in increasing order of $j$. Let $C_P=\\{\\theta:\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)<15\\}$.\n\nFor every such list $P$, if $\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)=15$ for almost every $\\theta$, must the critical values satisfy $\\dim_{\\mathrm H} F_P(C_P)\\le13$?",
+      "title": "Critical values of two-qubit Pauli rotation circuits (Conjecture 3)"
+    },
+    "zh": {
+      "contribution": "目标固定猜想 3 的十五门双量子比特 Pauli 乘积旋转情形，在角环面的实覆盖上表达几乎处处满秩，并按 Frobenius 度量取 Hausdorff 维数。",
+      "credit": "David Wierichs、Korbinian Kottmann 与 Nathan Killoran 在 arXiv:2511.16736v1 提出猜想 3。TrureTuring 的固定 Lean 声明给出该双量子比特情形的否证。",
+      "motivation": "作者希望通过临界值集合的余维至少为二，从参数电路的 Jacobian 几乎处处满秩推出该电路满射。",
+      "statement": "取一个有序列表 $P=(P_1,\\ldots,P_{15})$，其中每项都是双量子比特 Pauli 字 $A\\otimes B$，满足 $A,B\\in\\{I,X,Y,Z\\}$ 且 $A\\otimes B\\ne I_4$。每个旋转使用一个独立角度，定义\n$$\nF_P(\\theta)=\\prod_{j=1}^{15}\\left(\\cos(\\theta_j/2) I_4-i\\sin(\\theta_j/2)P_j\\right)\\in SU(4),\n$$\n其中各因子按 $j$ 递增的顺序从左到右相乘。令 $C_P=\\{\\theta:\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)<15\\}$。\n\n对每个这样的 $P$，若 $\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)=15$ 对几乎处处的 $\\theta$ 成立，临界值集合是否必定满足 $\\dim_{\\mathrm H} F_P(C_P)\\le13$？",
+      "title": "双量子比特 Pauli 旋转电路的临界值（猜想 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042136-1A57-TwoQubitPauliRotationCriticalValues",
+  "review_scope": {
+    "boundary_cases": "Repetition of words and critical points of any rank below fifteen are allowed. Period identified endpoints agree. Domain and group have the same real dimension, so full rank equals fifteen.",
+    "correspondence": {
+      "conclusion": "The set whose Hausdorff dimension is bounded is the image of the rank-deficient locus. The bound is thirteen because the real dimension of SU(4) is fifteen.",
+      "correspondence": "The 4π-periodic real lift preserves derivative rank, the null exceptional set condition and the critical image. The ambient matrix embedding preserves tangent rank, and the Frobenius metric supplies the dimension interpretation.",
+      "definitions": "Appendix F Definition 1 and Equation (F1) specify the gate model and real differential. Clifford conjugation implements the allowed Pauli-product generators with one original parameter per rotation.",
+      "hypotheses": "The frozen target quantifies all ordered lists of fifteen nonidentity two-qubit Pauli words and assumes real rank fifteen for Lebesgue-almost-every angle vector in the lift.",
+      "reviewer": "site-review-ipMqDxOTf5nfW_rv4YLHoAWQc6D-up1e5pzCiu-KbGw",
+      "scope": "This is the SU(4) Pauli product rotation specialization of Conjecture 3. It makes the Hausdorff interpretation of dimension explicit and focuses on the critical-value bound.",
+      "source_statement": "Section V, page 9, Conjecture 3 bounds the dimension of critical values by d minus two for a PQC of full rank almost everywhere on its parameter torus."
+    },
+    "dependencies": "Target.lean imports Mathlib for real differentiation, product Lebesgue volume, Frobenius metric and Hausdorff dimension. The separate proof adapter imports the fixed TrureTuring result.",
+    "domains": "The Lean input is Fin 15 → ℝ, covering the fifteen-dimensional angle torus. The values are represented as four-by-four complex matrices, with the circuit image lying in SU(4).",
+    "nonvacuity": "The fixed upstream counterexample satisfies the almost-everywhere full-rank hypothesis for an admissible list and has a critical image of Hausdorff dimension at least fourteen.",
+    "preparer": "site-publication-cf10eba05f70b76efdb9e21c78533e56e4be7a18",
+    "reviewer": "site-review-ipMqDxOTf5nfW_rv4YLHoAWQc6D-up1e5pzCiu-KbGw",
+    "source_sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805",
+    "target_digest": "980eb5cc7b46746fe5258b8c90a69d6856029e87750acf803a8b77a3026bccf1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Wierichs",
+      "Korbinian Kottmann",
+      "Nathan Killoran"
+    ],
+    "locator": "§V, Conjecture 3, printed p. 9 (PDF p. 9), following the discussion of Fig. 8(b–c).",
+    "path": "README.md",
+    "prior_credit": "Wierichs, Kottmann, and Killoran formulated the general conjecture. TrureTuring contributors refuted its two-qubit Pauli product rotation case in Lean by exhibiting a circuit with full derivative rank almost everywhere and critical-value Hausdorff dimension at least 14.",
+    "revision": "cf10eba05f70b76efdb9e21c78533e56e4be7a18",
+    "sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805"
+  },
+  "source_digest": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805",
+  "sources": {
+    "README.md": {
+      "sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators Matrix.Norms.Frobenius ENNReal\n\ninductive TwoQubitCriticalValues.Pauli\n  | I | X | Y | Z\n\nabbrev TwoQubitCriticalValues.BasisState := Fin 2 → Fin 2\nabbrev TwoQubitCriticalValues.Mat :=\n  Matrix TwoQubitCriticalValues.BasisState TwoQubitCriticalValues.BasisState ℂ\nabbrev TwoQubitCriticalValues.Param := Fin 15 → ℝ\nabbrev TwoQubitCriticalValues.PauliWord :=\n  {p : Fin 2 → TwoQubitCriticalValues.Pauli // p ≠ (fun _ => TwoQubitCriticalValues.Pauli.I)}\n\ndef TwoQubitCriticalValues.pauliX : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, 1; 1, 0]\n\ndef TwoQubitCriticalValues.pauliZ : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![1, 0; 0, -1]\n\nnoncomputable def TwoQubitCriticalValues.pauliMatrix :\n    TwoQubitCriticalValues.Pauli → Matrix (Fin 2) (Fin 2) ℂ\n  | .I => 1\n  | .X => TwoQubitCriticalValues.pauliX\n  | .Y => Complex.I • (TwoQubitCriticalValues.pauliX * TwoQubitCriticalValues.pauliZ)\n  | .Z => TwoQubitCriticalValues.pauliZ\n\nnoncomputable def TwoQubitCriticalValues.wordMatrix (p : TwoQubitCriticalValues.PauliWord) :\n    TwoQubitCriticalValues.Mat :=\n  Matrix.of fun x y => ∏ i, TwoQubitCriticalValues.pauliMatrix (p.val i) (x i) (y i)\n\nnoncomputable def TwoQubitCriticalValues.rotation (p : TwoQubitCriticalValues.PauliWord)\n    (angle : ℝ) : TwoQubitCriticalValues.Mat :=\n  Real.cos (angle / 2) • (1 : TwoQubitCriticalValues.Mat) -\n    Real.sin (angle / 2) • (Complex.I • TwoQubitCriticalValues.wordMatrix p)\n\nnoncomputable def TwoQubitCriticalValues.circuit (P : Fin 15 → TwoQubitCriticalValues.PauliWord)\n    (angles : TwoQubitCriticalValues.Param) : TwoQubitCriticalValues.Mat :=\n  (List.ofFn (fun j : Fin 15 => TwoQubitCriticalValues.rotation (P j) (angles j))).prod\n\nnoncomputable def TwoQubitCriticalValues.derivativeRank\n    (P : Fin 15 → TwoQubitCriticalValues.PauliWord) (angles : TwoQubitCriticalValues.Param) : ℕ :=\n  Module.finrank ℝ\n    (LinearMap.range ((fderiv ℝ (TwoQubitCriticalValues.circuit P) angles).toLinearMap))\n\ndef TwoQubitCriticalValues.critical (P : Fin 15 → TwoQubitCriticalValues.PauliWord) :\n    Set TwoQubitCriticalValues.Param :=\n  {angles | TwoQubitCriticalValues.derivativeRank P angles < 15}\n\n/-- The two-qubit Pauli product rotation case of Conjecture 3, using Hausdorff dimension. -/\ndef wishpool_target_prop : Prop :=\n  ∀ P : Fin 15 → TwoQubitCriticalValues.PauliWord,\n    (∀ᵐ angles ∂(volume : Measure TwoQubitCriticalValues.Param),\n      TwoQubitCriticalValues.derivativeRank P angles = 15) →\n    dimH (TwoQubitCriticalValues.circuit P '' TwoQubitCriticalValues.critical P) ≤ (13 : ℝ≥0∞)\n",
+    "state": "preparing",
+    "target_digest": "980eb5cc7b46746fe5258b8c90a69d6856029e87750acf803a8b77a3026bccf1"
+  },
+  "target_id": "proposition"
+}
