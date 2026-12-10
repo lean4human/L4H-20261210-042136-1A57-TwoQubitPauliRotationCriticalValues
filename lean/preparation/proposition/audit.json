@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated labels are admitted, including lists of entirely repeated labels. Such a circuit has rank at most one and fails the full-rank premise.",
+      "clause": "ordered-pauli-words",
+      "conclusion": "Every admissible ordered list receives the same conditional critical-value bound, so the statement is independent of any designated witness list.",
+      "definitions": "Each word is a function on two sites with values I, X, Y or Z. The subtype excludes the constant identity function and wordMatrix evaluates the two tensor factors entrywise.",
+      "dependencies": "The frozen target uses the four explicit scalar matrices and the tensor entry product in Mathlib. Its source correspondence uses Clifford conjugation of nonidentity Pauli words.",
+      "hypotheses": "The only restriction on an individual generator is nonidentity. The almost-everywhere rank premise is imposed separately on the assembled circuit.",
+      "nonvacuity": "There are fifteen available nonidentity words. The upstream witness is an admissible list and satisfies the full-rank premise.",
+      "quantifiers": "The universal binder ranges over all functions from Fin 15 to PauliWord and thus over all ordered lists of the required length.",
+      "scope_and_credit": "The authors specify the Clifford-and-rotation model in Appendix F. This entry selects its two-qubit Pauli product specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the rotations are identities, and shifting an angle by 4π restores that factor exactly. Pauli factors with a single nonidentity letter use the same formula.",
+      "clause": "independent-ordered-rotations",
+      "conclusion": "The evaluated circuit is a matrix in SU(4) because each generator is a traceless Hermitian involution. Lean represents its value in the ambient matrix space.",
+      "definitions": "The two scalar terms are cosine times identity and minus i times sine times the Pauli word, with both trigonometric arguments halved. List.ofFn and List.prod retain multiplication order.",
+      "dependencies": "Equation (10) and Appendix F Definition 1 specify the parameter and gate setting. The ordered list product and matrix operations are supplied by Mathlib.",
+      "hypotheses": "The circuit uses exactly fifteen independently parametrized rotations. Fixed Clifford factors implementing the tensor generators use no angle preprocessing.",
+      "nonvacuity": "The independently variable Pauli basis directions already give a full-rank differential at zero for a list using each nonidentity word once.",
+      "quantifiers": "Each index j has a separate real coordinate, which feeds precisely the rotation at index j in the ordered product.",
+      "scope_and_credit": "The paper permits arbitrary static Clifford gates. Here each Pauli word rotation can be realized by conjugating a single-qubit rotation, giving the stated circuit subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank fourteen and all smaller ranks are included. Rank fifteen and its corresponding regular points lie outside the critical set.",
+      "clause": "critical-set",
+      "conclusion": "Critical points have rank below fifteen. Their values are taken by applying the circuit map to that very set.",
+      "definitions": "The rank is the real finrank of the range of fderiv. Composing the group-valued differential with the injective tangent map into matrices gives the same rank as Equation (F1).",
+      "dependencies": "Mathlib fderiv over the real field and the finite dimension of its linear range give the rank in the frozen target.",
+      "hypotheses": "The test compares the real rank with fifteen, the common dimension of the angle space and SU(4). The circuit is smooth from its explicit product of trigonometric factors.",
+      "nonvacuity": "The established upstream dimension lower bound gives a nonempty critical-value set for a circuit satisfying the separate full-rank premise.",
+      "quantifiers": "For every fixed ordered list, the definition tests the real rank separately at every angle vector and collects all points meeting the strict inequality.",
+      "scope_and_credit": "Figure 8(a) of the paper describes rank deficiency as criticality. The ambient matrix expression has the same real rank in this specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seams at representatives 0 and 4π identify equal rotations with equal ranks. The boundary of a fundamental box has measure zero.",
+      "clause": "periodic-angle-lift",
+      "conclusion": "The quotient map preserves the derivative rank by the chain rule and is onto, so the critical sets on the two domains have the same image in SU(4).",
+      "definitions": "The half-angle rotation formula is invariant under the lattice (4πℤ)^15. The quotient to the angle torus is a local diffeomorphism.",
+      "dependencies": "The identification uses the smooth covering by the real vector space and Haar measure arising from Lebesgue measure on a fundamental domain.",
+      "hypotheses": "A rank-exception set has Haar measure zero on the torus exactly when its periodic lift is Lebesgue null, by using a fundamental domain and its countably many translates.",
+      "nonvacuity": "The entire torus is covered by the quotient map. The lifting argument keeps all ranks and values needed for the fixed witness.",
+      "quantifiers": "The angle vector runs through all fifteen coordinates of the real lift, and each coordinate has its own period on the torus.",
+      "scope_and_credit": "Equation (10) uses a parameter torus. The chosen matrix half-angle convention fixes the 4π period for this specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise allows exceptional points of rank below fifteen on a null set and therefore allows a critical set of positive Hausdorff dimension.",
+      "clause": "almost-everywhere-full-rank",
+      "conclusion": "The full-rank premise implies the proposed bound in the target, matching the logical direction of Conjecture 3.",
+      "definitions": "Rank equals the real dimension of the differential image and volume on Fin 15 → ℝ is Lebesgue measure in the coordinates of the lift.",
+      "dependencies": "The target binds Mathlib volume and the almost-everywhere quantifier. The cited witness statement uses the same real parameter and volume types.",
+      "hypotheses": "The premise requires rank equal to fifteen off a null set. Appendix F Lemma 2 relates this premise to existence of one regular point.",
+      "nonvacuity": "The fixed declaration full_rank_ae supplies this premise for witnessP, so the implication is tested on a genuine instance.",
+      "quantifiers": "For each ordered Pauli list, the implication has an almost-everywhere quantifier in its antecedent over the real parameter vector.",
+      "scope_and_credit": "The full-rank premise comes from Wierichs, Kottmann and Killoran, while the verified upstream declaration supplies an instance for the two-qubit subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dimension equal to thirteen satisfies the bound. The empty image also satisfies it, while any image of dimension at least fourteen violates it.",
+      "clause": "critical-value-dimension",
+      "conclusion": "The conclusion is the nonstrict upper bound thirteen in extended nonnegative reals, obtained from fifteen minus two in Conjecture 3.",
+      "definitions": "The set image operator takes the image under the circuit of the rank-deficient angles. Mathlib dimH measures its Hausdorff dimension.",
+      "dependencies": "Mathlib dimH and the Frobenius metric evaluate the dimension of the image. Their use agrees with the fixed upstream claim and result.",
+      "hypotheses": "The real dimension of SU(4) is fifteen, and the premise is full real rank almost everywhere in the angle parameters.",
+      "nonvacuity": "The registered upstream counterexample supplies both the full-rank premise and the dimension lower bound fourteen for the same circuit.",
+      "quantifiers": "The claimed bound holds for the image associated with each circuit list satisfying that list’s rank hypothesis.",
+      "scope_and_credit": "Conjecture 3 states a dimension bound. This entry makes the Hausdorff interpretation explicit and records the TrureTuring refutation for the SU(4) Pauli subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant rescaling of the Frobenius norm leaves Hausdorff dimension unchanged, including for the normalized matrix inner-product convention in Appendix F.",
+      "clause": "frobenius-metric",
+      "conclusion": "Taking the Hausdorff dimension in the ambient matrix metric gives the dimension of the critical values with the induced group metric.",
+      "definitions": "The Frobenius norm is the Euclidean norm of the collection of complex entries. The scoped instance supplies this metric on Mat.",
+      "dependencies": "The frozen target explicitly opens Matrix.Norms.Frobenius and imports Mathlib, which supplies the scoped metric and Hausdorff dimension.",
+      "hypotheses": "Circuit values lie in SU(4), so the Frobenius metric restricts to the relevant value set of the group embedding.",
+      "nonvacuity": "Both the bound and the upstream lower bound use Mathlib dimH with the same Frobenius metric on the same matrix type.",
+      "quantifiers": "For every circuit list the same Frobenius metric on four-by-four complex matrices is used to evaluate the critical-value dimension.",
+      "scope_and_credit": "The Frobenius metric and Hausdorff dimension specify the dimension interpretation chosen for this formalization of the paper’s conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f30ff142f842be19147d7e30889b162eebaf740df0d98929868784774ed63c5",
+  "repository": "lean4human/L4H-20261210-042136-1A57-TwoQubitPauliRotationCriticalValues",
+  "reviewer_operation": "site-review-ipMqDxOTf5nfW_rv4YLHoAWQc6D-up1e5pzCiu-KbGw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s complete original statement and assumptions cover the ordered nonidentity Pauli words, independent angles, matrix product, real rank, critical set, periodic lift and the critical-image dimension bound. Section V Equation (10), Figure 8 and Conjecture 3 supply the ambient model, premise and dimension decrement. Appendix F Definition 1 and Equation (F1) justify the gate and differential comparison. The specialization fixes SU(4) and Hausdorff dimension explicitly. The separate upstream refutation applies to that same specialization.",
+  "source_digest": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805",
+  "target_id": "proposition"
+}
