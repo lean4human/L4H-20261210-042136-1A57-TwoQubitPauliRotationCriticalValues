@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042136-1A57-TwoQubitPauliRotationCriticalValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Choose an ordered list $P=(P_1,\\ldots,P_{15})$ of two-qubit Pauli words $A\\otimes B$ with $A,B\\in\\{I,X,Y,Z\\}$ and $A\\otimes B\\ne I_4$. With one independent angle per rotation, define\n$$\nF_P(\\theta)=\\prod_{j=1}^{15}\\left(\\cos(\\theta_j/2) I_4-i\\sin(\\theta_j/2)P_j\\right)\\in SU(4),\n$$\nwhere the factors are multiplied from left to right in increasing order of $j$. Let $C_P=\\{\\theta:\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)<15\\}$.\n\nFor every such list $P$, if $\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)=15$ for almost every $\\theta$, must the critical values satisfy $\\dim_{\\mathrm H} F_P(C_P)\\le13$?",
+          "title": "Critical values of two-qubit Pauli rotation circuits (Conjecture 3)",
+          "value": "The conjecture would bound the dimension of the critical values by two less than the dimension of the target group. The authors sought to use that bound to deduce surjectivity from almost-everywhere full rank."
+        },
+        "zh": {
+          "statement": "取一个有序列表 $P=(P_1,\\ldots,P_{15})$，其中每项都是双量子比特 Pauli 字 $A\\otimes B$，满足 $A,B\\in\\{I,X,Y,Z\\}$ 且 $A\\otimes B\\ne I_4$。每个旋转使用一个独立角度，定义\n$$\nF_P(\\theta)=\\prod_{j=1}^{15}\\left(\\cos(\\theta_j/2) I_4-i\\sin(\\theta_j/2)P_j\\right)\\in SU(4),\n$$\n其中各因子按 $j$ 递增的顺序从左到右相乘。令 $C_P=\\{\\theta:\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)<15\\}$。\n\n对每个这样的 $P$，若 $\\operatorname{rank}_{\\mathbb R}DF_P(\\theta)=15$ 对几乎处处的 $\\theta$ 成立，临界值集合是否必定满足 $\\dim_{\\mathrm H} F_P(C_P)\\le13$？",
+          "title": "双量子比特 Pauli 旋转电路的临界值（猜想 3）",
+          "value": "猜想给临界值集合的维数加上比目标群维数低二的上界。作者希望借助这个上界从几乎处处满秩推出满射性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Wierichs",
+          "Korbinian Kottmann",
+          "Nathan Killoran"
+        ],
+        "locator": "§V, Conjecture 3, printed p. 9 (PDF p. 9), following the discussion of Fig. 8(b–c).",
+        "path": "README.md",
+        "prior_credit": "Wierichs, Kottmann, and Killoran formulated the general conjecture. TrureTuring contributors refuted its two-qubit Pauli product rotation case in Lean by exhibiting a circuit with full derivative rank almost everywhere and critical-value Hausdorff dimension at least 14.",
+        "revision": "cf10eba05f70b76efdb9e21c78533e56e4be7a18",
+        "sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805"
+      },
+      "state": "preparing",
+      "target_digest": "980eb5cc7b46746fe5258b8c90a69d6856029e87750acf803a8b77a3026bccf1"
+    }
+  }
 }
