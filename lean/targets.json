@@ -24,6 +24,30 @@
           "value": "猜想给临界值集合的维数加上比目标群维数低二的上界。作者希望借助这个上界从几乎处处满秩推出满射性。"
         }
       },
+      "review": {
+        "boundary_cases": "Repetition of words and critical points of any rank below fifteen are allowed. Period identified endpoints agree. Domain and group have the same real dimension, so full rank equals fifteen.",
+        "correspondence": {
+          "conclusion": "The set whose Hausdorff dimension is bounded is the image of the rank-deficient locus. The bound is thirteen because the real dimension of SU(4) is fifteen.",
+          "correspondence": "The 4π-periodic real lift preserves derivative rank, the null exceptional set condition and the critical image. The ambient matrix embedding preserves tangent rank, and the Frobenius metric supplies the dimension interpretation.",
+          "definitions": "Appendix F Definition 1 and Equation (F1) specify the gate model and real differential. Clifford conjugation implements the allowed Pauli-product generators with one original parameter per rotation.",
+          "hypotheses": "The frozen target quantifies all ordered lists of fifteen nonidentity two-qubit Pauli words and assumes real rank fifteen for Lebesgue-almost-every angle vector in the lift.",
+          "reviewer": "site-review-ipMqDxOTf5nfW_rv4YLHoAWQc6D-up1e5pzCiu-KbGw",
+          "scope": "This is the SU(4) Pauli product rotation specialization of Conjecture 3. It makes the Hausdorff interpretation of dimension explicit and focuses on the critical-value bound.",
+          "source_statement": "Section V, page 9, Conjecture 3 bounds the dimension of critical values by d minus two for a PQC of full rank almost everywhere on its parameter torus."
+        },
+        "dependencies": "Target.lean imports Mathlib for real differentiation, product Lebesgue volume, Frobenius metric and Hausdorff dimension. The separate proof adapter imports the fixed TrureTuring result.",
+        "domains": "The Lean input is Fin 15 → ℝ, covering the fifteen-dimensional angle torus. The values are represented as four-by-four complex matrices, with the circuit image lying in SU(4).",
+        "evidence": {
+          "audit_sha256": "c35f71a48417dbf451f5e86a8febf76eb24fba2dbec28e67348ff6db927988e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f30ff142f842be19147d7e30889b162eebaf740df0d98929868784774ed63c5"
+        },
+        "nonvacuity": "The fixed upstream counterexample satisfies the almost-everywhere full-rank hypothesis for an admissible list and has a critical image of Hausdorff dimension at least fourteen.",
+        "preparer": "site-publication-cf10eba05f70b76efdb9e21c78533e56e4be7a18",
+        "reviewer": "site-review-ipMqDxOTf5nfW_rv4YLHoAWQc6D-up1e5pzCiu-KbGw",
+        "source_sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805",
+        "target_digest": "980eb5cc7b46746fe5258b8c90a69d6856029e87750acf803a8b77a3026bccf1"
+      },
       "source": {
         "authors": [
           "David Wierichs",
@@ -36,7 +60,7 @@
         "revision": "cf10eba05f70b76efdb9e21c78533e56e4be7a18",
         "sha256": "8de9e35ae6aee8df056078065eebd8346faab1db701ade2d56f003cc62a40805"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "980eb5cc7b46746fe5258b8c90a69d6856029e87750acf803a8b77a3026bccf1"
     }
   }
