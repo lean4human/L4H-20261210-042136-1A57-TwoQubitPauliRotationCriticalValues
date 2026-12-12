@@ -4,8 +4,7 @@ import D5.S3.Quantum.Information.PauliRotationCriticalValues
 
 open D5.S3.Quantum.Information.StabilizerPairLocalUnitaryInequivalence
   (Pauli pauliMatrix tensorOp wordOp)
-open D5.S3.Quantum.Information.PauliRotationCriticalValues
-  (NonIdentityPauli rotation circuit derivativeRank critical result)
+open D5.S3.Quantum.Information.PauliRotationCriticalValues (NonIdentityPauli)
 
 private def targetPauli : Pauli → TwoQubitCriticalValues.Pauli
   | .I => .I
@@ -33,24 +32,30 @@ private theorem targetWord_matrix (p : NonIdentityPauli) :
   simp only [targetWord, targetPauli_matrix]
 
 private theorem targetCircuit_eq (P : Fin 15 → NonIdentityPauli) :
-    TwoQubitCriticalValues.circuit (fun j => targetWord (P j)) = circuit P := by
+    TwoQubitCriticalValues.circuit (fun j => targetWord (P j)) =
+      D5.S3.Quantum.Information.PauliRotationCriticalValues.circuit P := by
   funext angles
-  simp only [TwoQubitCriticalValues.circuit, circuit, TwoQubitCriticalValues.rotation, rotation,
-    targetWord_matrix]
+  simp only [TwoQubitCriticalValues.circuit,
+    D5.S3.Quantum.Information.PauliRotationCriticalValues.circuit,
+    TwoQubitCriticalValues.rotation,
+    D5.S3.Quantum.Information.PauliRotationCriticalValues.rotation, targetWord_matrix]
 
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
   unfold wishpool_target_prop at h
-  refine result ?_
+  refine D5.S3.Quantum.Information.PauliRotationCriticalValues.result ?_
   intro P hP
   have hcircuit := targetCircuit_eq P
   have hrank : TwoQubitCriticalValues.derivativeRank (fun j => targetWord (P j)) =
-      derivativeRank P := by
+      D5.S3.Quantum.Information.PauliRotationCriticalValues.derivativeRank P := by
     funext angles
-    unfold TwoQubitCriticalValues.derivativeRank derivativeRank
+    unfold TwoQubitCriticalValues.derivativeRank
+      D5.S3.Quantum.Information.PauliRotationCriticalValues.derivativeRank
     rw [hcircuit]
-  have hcritical : TwoQubitCriticalValues.critical (fun j => targetWord (P j)) = critical P := by
-    unfold TwoQubitCriticalValues.critical critical
+  have hcritical : TwoQubitCriticalValues.critical (fun j => targetWord (P j)) =
+      D5.S3.Quantum.Information.PauliRotationCriticalValues.critical P := by
+    unfold TwoQubitCriticalValues.critical
+      D5.S3.Quantum.Information.PauliRotationCriticalValues.critical
     rw [hrank]
   have hbound := h (fun j => targetWord (P j)) (by simpa only [hrank] using hP)
   simpa only [hcircuit, hcritical] using hbound
